@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=Phoenix
+Comment=Phoenix OS icon identity
+Inherits=Mint-Y,Adwaita,hicolor

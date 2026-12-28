@@ -1,0 +1,26 @@
+/* Phoenix OS GTK3 accent layer */
+@define-color phoenix_bg #080d0b;
+@define-color phoenix_panel #101a15;
+@define-color phoenix_green #75ff3b;
+@define-color phoenix_text #e8f5e9;
+
+window, dialog {
+  background-color: @phoenix_bg;
+  color: @phoenix_text;
+}
+headerbar, .titlebar {
+  background: linear-gradient(90deg, #08120d, #14251a);
+  color: @phoenix_text;
+  border-bottom: 1px solid #285b35;
+}
+button {
+  background-image: none;
+  background-color: @phoenix_panel;
+  color: @phoenix_text;
+  border: 1px solid #326c3b;
+  border-radius: 8px;
+}
+button:hover {
+  background-color: #1d3825;
+  border-color: @phoenix_green;
+}
