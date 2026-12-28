@@ -1,0 +1,56 @@
+
+name: Build Phoenix OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Phoenix OS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Get Phoenix source
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xorriso \
+            squashfs-tools \
+            rsync \
+            wget \
+            curl \
+            p7zip-full \
+            dosfstools \
+            mtools \
+            isolinux \
+            syslinux-utils
+
+      - name: Check project files
+        run: |
+          test -f scripts/apply-phoenix.sh
+          test -f assets/phoenix-wallpaper.svg
+          test -f assets/phoenix-logo.svg
+          echo "Phoenix source files found."
+
+      - name: Build ISO
+        run: |
+          chmod +x scripts/build-mint-iso.sh
+          sudo scripts/build-mint-iso.sh
+
+      - name: Upload Phoenix ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoenixOS-amd64
+          path: output/PhoenixOS-amd64.iso
+          if-no-files-found: error
+          retention-days: 14
