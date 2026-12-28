@@ -45,7 +45,7 @@ jobs:
       - name: Build ISO
         run: |
           chmod +x scripts/build-mint-iso.sh
-          sudo scripts/build-mint-iso.sh
+          bash scripts/build-mint-iso.sh
 
       - name: Upload Phoenix ISO
         uses: actions/upload-artifact@v4
